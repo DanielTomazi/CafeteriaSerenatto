@@ -1,0 +1,39 @@
+<section id="servicos" class="section" tabindex="-1" aria-labelledby="servicos-titulo">
+  <div class="wrap">
+    <h2 id="servicos-titulo" class="title">Nossos serviços</h2>
+
+    <div class="panels">
+      @for (service of services; track service.id) {
+        <article [class.active]="active() === $index" (mouseenter)="active.set($index)">
+          <img [src]="service.image" [alt]="service.alt" width="700" height="440" loading="lazy" />
+          <div class="info">
+            <h3>{{ service.name }}</h3>
+            <div class="more">
+              <p>{{ service.summary }}</p>
+              <button
+                type="button"
+                class="btn"
+                [attr.aria-label]="'Quero detalhes sobre ' + service.name"
+                (focus)="active.set($index)"
+                (click)="showDetails(service, $index)"
+              >
+                Quero detalhes
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<app-drawer [heading]="selected().name" [open]="drawerOpen()" (closed)="drawerOpen.set(false)">
+  <img class="cover" [src]="selected().image" alt="" width="700" height="440" />
+  @for (detail of selected().details; track detail.title) {
+    <details name="servico" [open]="$first">
+      <summary>{{ detail.title }} <app-icon name="chevron-down" /></summary>
+      <p>{{ detail.text }}</p>
+    </details>
+  }
+  <a class="btn" href="#contato" (click)="contact($event)">Falar com a equipe</a>
+</app-drawer>

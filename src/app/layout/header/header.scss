@@ -1,0 +1,176 @@
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: #ecefe6;
+  transition:
+    background-color 0.35s,
+    color 0.35s;
+
+  &.solid {
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  &.open {
+    background: var(--leaf-950);
+    color: #ecefe6;
+    box-shadow: none;
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 76px;
+}
+
+.logo {
+  position: relative;
+  z-index: 1;
+  flex: none;
+
+  img {
+    width: auto;
+    height: 58px;
+    margin-left: -12px;
+  }
+}
+
+.solid:not(.open) .logo img {
+  // O latão claro do logotipo perde contraste sobre o tema claro.
+  :host-context([data-theme='light']) & {
+    filter: brightness(0.68) saturate(1.2);
+  }
+}
+
+nav a {
+  text-decoration: none;
+}
+
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.25rem;
+  margin-right: -0.5rem;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 5px;
+  border-radius: 10px;
+  background: var(--brass);
+  color: var(--leaf-950);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 19px;
+  animation: pop 0.4s var(--ease);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
+
+@media (min-width: 1024px) {
+  .toggle {
+    display: none;
+  }
+
+  ul {
+    display: flex;
+    gap: clamp(0.25rem, 1.2vw, 1.25rem);
+  }
+
+  nav a {
+    position: relative;
+    display: block;
+    padding: 0.6rem;
+    font-weight: 500;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: auto 0.6rem 0.35rem;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease);
+    }
+
+    &:hover::after,
+    &.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .bar {
+    height: 68px;
+  }
+
+  .logo img {
+    height: 50px;
+  }
+
+  nav {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    height: 100dvh;
+    padding: 84px var(--gutter) 32px;
+    overflow-y: auto;
+    background: var(--leaf-950);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.55s var(--ease),
+      visibility 0.55s;
+  }
+
+  .open nav {
+    visibility: visible;
+    clip-path: inset(0);
+  }
+
+  nav ul {
+    width: 100%;
+  }
+
+  nav a {
+    display: block;
+    padding-block: 0.55rem;
+    font: 400 clamp(2rem, 9vw, 3rem) / 1.2 var(--font-display);
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.4s,
+      transform 0.5s var(--ease);
+
+    &.active {
+      color: var(--brass-soft);
+    }
+  }
+
+  .open nav a {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(120ms + var(--i) * 45ms);
+  }
+}

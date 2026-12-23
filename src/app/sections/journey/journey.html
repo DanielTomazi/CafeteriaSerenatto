@@ -1,0 +1,32 @@
+<section aria-labelledby="jornada-titulo">
+  <div #stage class="stage">
+    <img
+      class="backdrop"
+      src="images/banner-graos.webp"
+      alt=""
+      width="1433"
+      height="554"
+      loading="lazy"
+    />
+    <div #track class="track">
+      <div class="intro">
+        <h2 id="jornada-titulo" class="title">Do grão à sua xícara</h2>
+        <p>Quatro etapas separam a colheita do primeiro gole.</p>
+      </div>
+      <ol>
+        @for (step of steps; track step.title) {
+          <li>
+            <span class="number" aria-hidden="true">{{ $index + 1 }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </li>
+        }
+      </ol>
+      <svg class="thread" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M0 60 C80 10 140 10 210 55 S340 100 420 50 S560 5 640 52 S790 98 860 48 S960 20 1000 45"
+        />
+      </svg>
+    </div>
+  </div>
+</section>

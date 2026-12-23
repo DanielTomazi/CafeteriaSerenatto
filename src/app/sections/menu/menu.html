@@ -1,0 +1,67 @@
+<section id="cardapio" class="section" tabindex="-1" aria-labelledby="cardapio-titulo">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="cardapio-titulo" class="title">Nossos produtos</h2>
+      <label class="search">
+        <span class="sr-only">Buscar no cardápio</span>
+        <app-icon name="search" />
+        <input
+          type="search"
+          placeholder="Buscar no cardápio"
+          [value]="query()"
+          (input)="onSearch($event)"
+        />
+      </label>
+    </div>
+
+    <div class="tabs" role="group" aria-label="Categorias">
+      @for (item of categories; track item.id) {
+        <button
+          type="button"
+          [attr.aria-pressed]="!searching() && selectedId() === item.id"
+          (click)="select(item.id)"
+        >
+          {{ item.name }}
+        </button>
+      }
+    </div>
+
+    <div class="content">
+      <div class="plate">
+        @for (item of [category()]; track item.id) {
+          <img #photo [src]="item.image" [alt]="item.alt" width="700" height="650" />
+          <p>{{ item.description }}</p>
+        }
+      </div>
+
+      <div class="list" aria-live="polite">
+        @if (products().length) {
+          <ul>
+            @for (product of products(); track product.id) {
+              <li [style.--i]="$index">
+                <div class="line">
+                  <h3>{{ product.name }}</h3>
+                  <span class="dots" aria-hidden="true"></span>
+                  <span class="price">{{ product.price | currency }}</span>
+                </div>
+                <p>{{ product.description }}</p>
+                <button
+                  type="button"
+                  class="add"
+                  [attr.aria-label]="'Adicionar ' + product.name + ' ao pedido'"
+                  (click)="add(product)"
+                >
+                  <app-icon name="plus" />
+                </button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="none">
+            Nada encontrado para “{{ query() }}”. Tente “café”, “morango” ou “pão”.
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</section>

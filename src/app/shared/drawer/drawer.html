@@ -1,0 +1,13 @@
+<dialog #dialog [attr.aria-label]="heading()" (close)="onClose()" (click)="onBackdrop($event)">
+  <div class="panel">
+    <header>
+      <h2>{{ heading() }}</h2>
+      <button type="button" class="icon-btn" aria-label="Fechar" (click)="dialog.close()">
+        <app-icon name="x-lg" />
+      </button>
+    </header>
+    <div class="body" data-lenis-prevent>
+      <ng-content />
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,142 @@
+.stage {
+  position: relative;
+  overflow: clip;
+  background: #120c08;
+  color: #f3efe6;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 120%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+
+.track {
+  position: relative;
+}
+
+.intro p {
+  max-width: 28ch;
+  margin-top: 1.25rem;
+  font-size: 1.2rem;
+  color: #d9d0c1;
+}
+
+h3 {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+}
+
+li p {
+  margin-top: 0.8rem;
+  color: #d9d0c1;
+}
+
+.number {
+  display: block;
+  font: 400 clamp(6rem, 11vw, 11rem) / 0.85 var(--font-display);
+  color: var(--brass);
+  margin-bottom: 1.5rem;
+}
+
+.thread {
+  display: none;
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    height: 100svh;
+    min-height: 560px;
+    padding-inline: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))) 14vw;
+  }
+
+  .intro {
+    width: min(46vw, 640px);
+    margin-right: 10vw;
+
+    .title {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+    }
+  }
+
+  ol {
+    display: flex;
+    gap: 13vw;
+  }
+
+  li {
+    width: 340px;
+
+    &:nth-child(even) {
+      transform: translateY(9vh);
+    }
+
+    &:nth-child(odd) {
+      transform: translateY(-5vh);
+    }
+  }
+
+  .thread {
+    display: block;
+    position: absolute;
+    inset: auto 0 5vh;
+    width: 100%;
+    height: 14vh;
+    overflow: visible;
+
+    path {
+      fill: none;
+      stroke: var(--brass);
+      stroke-width: 1.5;
+      vector-effect: non-scaling-stroke;
+    }
+  }
+}
+
+@media (max-width: 899px) {
+  .track {
+    padding-block: var(--section);
+  }
+
+  .intro {
+    padding-inline: var(--gutter);
+  }
+
+  ol {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  li {
+    flex: 0 0 min(78%, 320px);
+    padding: 1.75rem 1.5rem 2rem;
+    background: rgb(15 24 19 / 88%);
+    border-radius: var(--leaf-md);
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .track {
+    padding: var(--section) var(--gutter);
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+}

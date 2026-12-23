@@ -1,180 +1,142 @@
-# Serenatto - Café & Bistrô
-
 <div align="center">
-  <img src="./Serenatto/assets/logo.png" alt="Logo Serenatto" width="200">
-  
-  [![Website](https://img.shields.io/badge/Website-Live-brightgreen)](https://bistro-serenatto.vercel.app)
-  [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)]()
-  [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)]()
-  [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)]()
-  [![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=flat&logo=bootstrap&logoColor=white)]()
+  <img src="./public/images/logo.webp" alt="Logo Serenatto" width="225">
+
+  <h3>Site do Café & Bistrô Serenatto, feito em Angular com cena 3D, animações de rolagem e pedido interativo.</h3>
+
+[![Website](https://img.shields.io/badge/Website-Live-brightgreen)](https://bistro-serenatto.vercel.app)
+![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-0AE448?logo=gsap&logoColor=black)
+![Sass](https://img.shields.io/badge/Sass-CC6699?logo=sass&logoColor=white)
+
 </div>
 
-## Sobre o Projeto
+![Página inicial com uma xícara de café em 3D](./docs/inicio.webp)
 
-**Serenatto** é um site elegante e profissional desenvolvido para um café & bistrô fictício, focando na experiência do usuário e design moderno. O projeto combina HTML5 semântico, CSS3 avançado e JavaScript interativo para criar uma presença digital sofisticada e envolvente.
+## Sobre o projeto
 
-### Objetivo
-Criar uma identidade digital premium que reflita a qualidade e o ambiente acolhedor do café, oferecendo aos visitantes uma experiência imersiva que os convide a conhecer o estabelecimento.
+O **Serenatto** é o site de um café & bistrô fictício. A primeira versão usava HTML, CSS, JavaScript e Bootstrap. Esta versão foi migrada para **Angular**, com componentes standalone, signals e uma identidade visual nova: verde folha de café, o latão do logotipo e cantos em formato de folha.
 
----
+## Conheça o site
 
-## Funcionalidades
+### Início
 
-### **Design & Visual**
-- **Design System Completo**: Paleta de cores coesa com tons terrosos e dourados
-- **Tipografia Responsiva**: Sistema fluido que se adapta a qualquer tela
-- **Animações Suaves**: Transições elegantes sem comprometer a performance
-- **Glassmorphism**: Efeitos de vidro fosco em elementos chave
-- **Dark/Light Mode**: Alternância de tema com persistência local
+A xícara da imagem acima não é uma foto: é uma cena em Three.js com geometria criada por código. O vapor é um shader e a arte do latte é desenhada em canvas. Clique na xícara ou em **Mexer o café** para girar a bebida. Ao rolar a página, a câmera sobe até olhar dentro da xícara.
 
-### **Arquitetura & Layout**
-- **Mobile-First**: Design responsivo otimizado para dispositivos móveis
-- **Grid System**: Layout flexível usando Bootstrap 5.3
-- **Navbar Inteligente**: Navegação fixa com efeitos de scroll
-- **Seções Interativas**: Cards com hover effects e micro-interações
+### Sobre
 
-### **Componentes Principais**
-- **Hero Section**: Banner principal com call-to-action
-- **Serviços**: Cards informativos sobre Café & Bistrô, Buffet e Delivery
-- **Produtos**: Galeria interativa com modal de detalhes
-- **Formulário de Contato**: Sistema completo com validação e feedback
-- **Footer**: Informações de contato e redes sociais
+O texto se acende palavra por palavra conforme a rolagem, e a foto se expande até ocupar a tela inteira.
 
-### **Interatividade**
-- **Range Slider**: Avaliação visual com estrelas
-- **Formulário Dinâmico**: Validação em tempo real e mensagens de sucesso
-- **Offcanvas Menu**: Menu lateral responsivo
-- **Modais Informativos**: Detalhes dos produtos em overlay
+![Foto do café se expandindo durante a rolagem](./docs/sobre.webp)
 
----
+### Serviços
 
-## Tecnologias Utilizadas
+Três painéis que se abrem ao passar o mouse. O botão **Quero detalhes** abre uma gaveta lateral com as informações de cada serviço.
 
-### **Frontend Core**
-- **HTML5**: Estrutura semântica e acessível
-- **CSS3**: Estilização avançada com Custom Properties
-- **JavaScript ES6+**: Interatividade e manipulação do DOM
+![Painéis expansíveis de Café & Bistrô, Buffet e Delivery](./docs/servicos.webp)
 
-### **Frameworks & Bibliotecas**
-- **Bootstrap 5.3**: Framework CSS responsivo
-- **Bootstrap Icons**: Iconografia consistente
-- **Google Fonts**: Tipografia premium (Barlow & Barlow Condensed)
+### Do grão à sua xícara
 
-### **Recursos Avançados**
-- **CSS Variables**: Sistema de design escalável
-- **Flexbox & Grid**: Layouts modernos e flexíveis
-- **LocalStorage**: Persistência de preferências do usuário
-- **Media Queries**: Responsividade total
+No desktop, a seção fica fixa e a rolagem vertical move a história na horizontal. No celular, ela vira um carrossel de deslizar.
 
-### **Performance & SEO**
-- **Otimização de Imagens**: Formatos adequados e compressão
-- **Meta Tags**: Configuração completa para SEO
-- **Favicon**: Identidade visual no navegador
+![Etapas de produção do café em rolagem horizontal](./docs/jornada.webp)
 
----
+### Cardápio
 
-## Responsividade
+Seis categorias e uma busca que ignora acentos ("pao" encontra "Pão de Queijo"). Ao adicionar um item, a foto voa até a sacola. Aqui também dá para ver o **tema claro**, que se abre em círculo a partir do botão no topo.
 
-| Dispositivo | Resolução | Layout |
-|------------|-----------|---------|
-| Mobile | 320px - 768px | Stack vertical, menu colapsável |
-| Tablet | 768px - 1024px | Grid adaptativo, 2 colunas |
-| Desktop | 1024px+ | Layout completo, 3+ colunas |
+![Cardápio na categoria Doces, em tema claro](./docs/cardapio.webp)
 
----
+### Pedido
 
-## Design System
+A sacola calcula o total, fica salva no navegador e gera uma mensagem de WhatsApp com o resumo do pedido.
 
-### **Paleta de Cores**
-```css
---primary-beige: #E6E0D6    /* Background suave */
---primary-brown-dark: #816D4F  /* Texto principal */
---primary-brown-light: #B29463 /* Elementos secundários */
---accent-gold: #D4AF37      /* Destaques e CTAs */
---accent-cream: #F5F2E8     /* Backgrounds claros */
-```
+![Gaveta com itens, quantidades e total do pedido](./docs/pedido.webp)
 
-### **Tipografia**
-- **Headings**: Barlow Condensed (700)
-- **Body Text**: Barlow (400, 600)
-- **Tamanhos**: Sistema clamp() responsivo
+### Desenhe o seu café
 
-### **Espaçamento**
-- **Sistema 8px**: Múltiplos de 8 para consistência
-- **CSS Variables**: Manutenção centralizada
+Arraste os pontos do gráfico para montar seu perfil de sabor. O site compara o desenho com o perfil de cada café e recomenda o mais próximo. Também funciona com as setas do teclado.
 
----
+![Gráfico de sabor interativo com o café recomendado](./docs/sabor.webp)
 
-## Estrutura do Projeto
+### Espaço
 
-```
-CafeteriaSerenatto/
-├── Serenatto/
-│   ├── index.html          # Página principal
-│   ├── estilos.css         # Estilos principais
-│   ├── script.js           # JavaScript interativo
-│   └── assets/             # Recursos visuais
-│       ├── logo.png
-│       ├── logo-mobile.png
-│       ├── favicon.png
-│       ├── banner-[1-3].png
-│       ├── *-card.png
-│       └── produtos-*.png
-├── README.md               # Documentação
-├── LICENSE                 # Licença do projeto
-└── imgcafe-demo.png        # Screenshot demo
-```
+Marcadores sobre a foto mostram o que o ambiente oferece. No celular, a imagem desliza até o ponto escolhido.
 
----
+![Foto do salão com marcadores interativos](./docs/espaco.webp)
 
-## Como Executar
+### Contato
 
-### **Pré-requisitos**
-- Navegador web moderno
-- Servidor local (opcional para desenvolvimento)
+Formulário com validação, máscara de telefone e avaliação em estrelas. O telefone é opcional para quem prefere resposta por email.
 
-### **Instalação Simples**
+![Formulário de contato](./docs/contato.webp)
+
+### No celular
+
+O layout foi adaptado para telas a partir de 320px, com menu em tela cheia, abas deslizantes e áreas de toque confortáveis.
+
+![Quatro telas do site no celular](./docs/mobile.webp)
+
+## Tecnologias
+
+| Tecnologia | Uso no projeto |
+| --- | --- |
+| Angular 22 | Componentes standalone, signals e formulários reativos |
+| Three.js | Xícara, grãos e vapor em 3D, carregados em um pacote separado |
+| GSAP e ScrollTrigger | Animações ligadas à rolagem |
+| Lenis | Rolagem suave |
+| Sass | Estilos por componente e tokens de design |
+| Vitest | Testes unitários |
+
+## Acessibilidade
+
+- Navegação por teclado, inclusive no gráfico de sabor
+- Animações reduzidas para quem ativa essa preferência no sistema
+- Uma foto substitui a cena 3D quando o navegador não tem WebGL
+
+## Como executar
+
+Requer Node.js 22.22.3 ou superior da linha 22, 24.15 ou superior da linha 24, ou 26 em diante.
+
 ```bash
-# Clone o repositório
 git clone https://github.com/seu-usuario/CafeteriaSerenatto.git
-
-# Navegue até a pasta
-cd CafeteriaSerenatto/Serenatto
-
-# Abra no navegador
-open index.html
+cd CafeteriaSerenatto
+npm install
+npm start
 ```
 
-### **Desenvolvimento Local**
-```bash
-# Com Python
-python -m http.server 8000
+Acesse `http://localhost:4200`.
 
-# Com Node.js
-npx serve .
+| Comando | O que faz |
+| --- | --- |
+| `npm start` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera a versão de produção em `dist/serenatto/browser` |
+| `npm test` | Executa os testes unitários |
 
-# Com PHP
-php -S localhost:8000
+## Estrutura
+
+```
+src/
+├── app/
+│   ├── core/          # Dados, modelos e serviços (pedido, tema, rolagem)
+│   ├── layout/        # Cabeçalho e rodapé
+│   ├── sections/      # Uma pasta para cada seção da página
+│   └── shared/        # Gavetas, ícones, avisos e animação de entrada
+├── index.html
+└── styles.scss        # Tokens de design e estilos globais
+public/                # Imagens e favicon
+docs/                  # Capturas usadas neste README
 ```
 
-Acesse: `http://localhost:8000`
+Para mudar produtos e preços, edite `src/app/core/data/catalog.data.ts`. Os textos das demais seções ficam em `site.data.ts`, na mesma pasta.
 
----
+## Observações
 
-## Performance
+Este é um projeto demonstrativo: produtos, preços, endereço e telefone são fictícios, e o envio do formulário de contato é simulado.
 
-### **Métricas**
-- **Carregamento**: < 2s (3G)
-- **Mobile Score**: 95+
-- **Acessibilidade**: AA compliant
-- **SEO Score**: 90+
+## Licença
 
-### **Otimizações**
-- Imagens comprimidas e otimizadas
-- CSS e JS minificados
-- Fontes carregadas assincronamente
-- Lazy loading implementado
+Distribuído sob a licença MIT. Veja [LICENSE](./LICENSE).
 
----
-
+Desenvolvido por **Daniel Tomazi**.

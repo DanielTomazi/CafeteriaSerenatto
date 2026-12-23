@@ -1,0 +1,60 @@
+footer {
+  padding-block: 4.5rem 2rem;
+  background: #0b120e;
+  color: #ecefe6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 3rem;
+}
+
+img {
+  height: 72px;
+  width: auto;
+  margin: -12px 0 1.25rem -12px;
+}
+
+address {
+  font-style: normal;
+  color: #b4bfb6;
+}
+
+nav ul {
+  columns: 2;
+}
+
+nav a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+
+.social {
+  display: flex;
+  gap: 0.25rem;
+  align-self: start;
+}
+
+.legal {
+  margin-top: 3.5rem;
+  font-size: 0.9375rem;
+  color: #97a49a;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .social {
+    margin-left: -0.75rem;
+  }
+}

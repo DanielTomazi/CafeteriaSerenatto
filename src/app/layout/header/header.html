@@ -1,0 +1,64 @@
+<header [class.solid]="solid()" [class.open]="menuOpen()">
+  <div class="bar wrap">
+    <a class="logo" href="#inicio" (click)="navigate($event, 'inicio')">
+      <img
+        src="images/logo.webp"
+        alt="Serenatto Café & Bistrô, voltar ao início"
+        width="225"
+        height="80"
+      />
+    </a>
+
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        @for (link of links; track link.id) {
+          <li [style.--i]="$index">
+            <a
+              [href]="'#' + link.id"
+              [class.active]="scroll.activeSection() === link.id"
+              [attr.aria-current]="scroll.activeSection() === link.id ? 'true' : null"
+              (click)="navigate($event, link.id)"
+              >{{ link.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <button
+        #themeButton
+        type="button"
+        class="icon-btn"
+        [attr.aria-label]="themeLabel()"
+        (click)="themes.toggle(themeButton)"
+      >
+        <app-icon [name]="themes.theme() === 'dark' ? 'sun' : 'moon'" />
+      </button>
+      <button
+        type="button"
+        class="icon-btn"
+        id="cart-button"
+        [attr.aria-label]="'Abrir pedido, itens: ' + cart.count()"
+        (click)="setMenu(false); cart.isOpen.set(true)"
+      >
+        <app-icon name="bag" />
+        @for (count of [cart.count()]; track count) {
+          @if (count) {
+            <span class="badge">{{ count }}</span>
+          }
+        }
+      </button>
+      <button
+        type="button"
+        class="icon-btn toggle"
+        aria-controls="menu"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+        (click)="setMenu(!menuOpen())"
+      >
+        <app-icon [name]="menuOpen() ? 'x-lg' : 'list'" />
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Serenatto | Café & Bistrô</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Café & Bistrô Serenatto: cafés tradicionais e especiais, bistrô, buffet e delivery em um ambiente aconchegante e pet friendly."
+    />
+    <meta name="theme-color" content="#0f1813" />
+    <meta property="og:title" content="Serenatto | Café & Bistrô" />
+    <meta property="og:description" content="Sua pausa para desfrutar a vida." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script>
+      // Aplica o tema salvo antes da primeira pintura para evitar piscadas.
+      try {
+        const saved = localStorage.getItem('serenatto:theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>Ative o JavaScript para visitar o site do Café & Bistrô Serenatto.</noscript>
+  </body>
+</html>

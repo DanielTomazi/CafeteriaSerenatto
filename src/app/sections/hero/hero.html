@@ -1,0 +1,37 @@
+<section id="inicio" tabindex="-1">
+  <div class="stage" [class.ready]="sceneState() === 'ready'" (click)="stir()">
+    <canvas #canvas aria-hidden="true"></canvas>
+  </div>
+  @if (sceneState() === 'failed') {
+    <img
+      class="fallback"
+      src="images/produtos-cafe-especial.webp"
+      alt="Xícara de café com arte em leite"
+    />
+  }
+
+  <div class="wrap content">
+    <h1 aria-label="Sua pausa para desfrutar a vida.">
+      @for (word of titleWords; track $index) {
+        <span class="word" aria-hidden="true"
+          ><span [style.--i]="$index">{{ word }}</span></span
+        >{{ ' ' }}
+      }
+    </h1>
+    <p>
+      Boas-vindas ao Café & Bistrô Serenatto! Um ambiente aconchegante e acolhedor para apreciar um
+      bom café.
+    </p>
+    <div class="ctas">
+      <a class="btn" href="#cardapio" (click)="scroll.goTo($event, 'cardapio')">Ver cardápio</a>
+      <button
+        type="button"
+        class="btn btn--ghost"
+        [disabled]="sceneState() !== 'ready'"
+        (click)="stir()"
+      >
+        Mexer o café
+      </button>
+    </div>
+  </div>
+</section>

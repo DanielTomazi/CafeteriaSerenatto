@@ -1,0 +1,45 @@
+<footer>
+  <div class="wrap grid">
+    <div>
+      <img
+        src="images/logo.webp"
+        alt="Serenatto Café & Bistrô"
+        width="225"
+        height="80"
+        loading="lazy"
+      />
+      <address>
+        Rua das Flores, 123, Centro<br />
+        São Paulo, SP, CEP 01234-567<br />
+        (11) 99999-9999
+      </address>
+    </div>
+    <nav aria-label="Rodapé">
+      <ul>
+        @for (link of links; track link.id) {
+          <li>
+            <a [href]="'#' + link.id" (click)="scroll.goTo($event, link.id)">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <ul class="social" aria-label="Redes sociais">
+      @for (item of social; track item.label) {
+        <li>
+          <a
+            class="icon-btn"
+            [href]="item.url"
+            [attr.aria-label]="item.label"
+            target="_blank"
+            rel="noopener"
+          >
+            <app-icon [name]="item.icon" />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+  <p class="wrap legal">
+    &copy; {{ year }} Serenatto. Desenvolvido por Daniel Tomazi. Todos os direitos reservados.
+  </p>
+</footer>

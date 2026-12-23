@@ -1,0 +1,136 @@
+<section id="contato" class="section" tabindex="-1" aria-labelledby="contato-titulo">
+  <div class="wrap grid">
+    <div>
+      <h2 id="contato-titulo" class="title">Entre em contato conosco</h2>
+      <p class="lead">
+        Reservas, eventos, encomendas ou só um oi. Escreva e a gente responde pelo canal que você
+        preferir.
+      </p>
+      <ul>
+        <li><app-icon name="geo-alt" /> Rua das Flores, 123, Centro, São Paulo, SP</li>
+        <li><app-icon name="telephone" /> (11) 99999-9999</li>
+      </ul>
+    </div>
+
+    @if (status() === 'sent') {
+      <div class="sent" role="status">
+        <app-icon name="check2" />
+        <h3>Mensagem enviada!</h3>
+        <p>Obrigado pelo contato. Responderemos em breve.</p>
+        <button type="button" class="btn btn--ghost" (click)="status.set('idle')">
+          Enviar outra mensagem
+        </button>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field wide">
+          <label for="name">Nome</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            aria-describedby="name-error"
+            [attr.aria-invalid]="!!errorFor('name')"
+          />
+          <p class="error" id="name-error">{{ errorFor('name') }}</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            aria-describedby="email-error"
+            [attr.aria-invalid]="!!errorFor('email')"
+          />
+          <p class="error" id="email-error">{{ errorFor('email') }}</p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Telefone</label>
+          <input
+            id="phone"
+            type="tel"
+            inputmode="tel"
+            formControlName="phone"
+            autocomplete="tel-national"
+            aria-describedby="phone-error"
+            [attr.aria-invalid]="!!errorFor('phone')"
+            (input)="onPhone($event)"
+          />
+          <p class="error" id="phone-error">{{ errorFor('phone') }}</p>
+        </div>
+
+        <fieldset class="wide">
+          <legend>Como prefere ser atendido?</legend>
+          <div class="choices">
+            <label
+              ><input type="radio" formControlName="preference" value="whatsapp" /><span
+                >WhatsApp</span
+              ></label
+            >
+            <label
+              ><input type="radio" formControlName="preference" value="ligacao" /><span
+                >Ligação</span
+              ></label
+            >
+            <label
+              ><input type="radio" formControlName="preference" value="email" /><span
+                >Email</span
+              ></label
+            >
+          </div>
+        </fieldset>
+
+        <div class="field wide">
+          <label for="message">Mensagem</label>
+          <textarea
+            id="message"
+            rows="4"
+            formControlName="message"
+            aria-describedby="message-error"
+            [attr.aria-invalid]="!!errorFor('message')"
+          ></textarea>
+          <p class="error" id="message-error">{{ errorFor('message') }}</p>
+        </div>
+
+        <div class="rating wide">
+          <label for="rating">Avalie nossa experiência online</label>
+          <div class="stars" [style.--fill]="rating() / 5">
+            <div class="row" aria-hidden="true">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <app-icon name="star-fill" />
+              }
+            </div>
+            <div class="row filled" aria-hidden="true">
+              @for (star of [1, 2, 3, 4, 5]; track star) {
+                <app-icon name="star-fill" />
+              }
+            </div>
+            <input
+              id="rating"
+              type="range"
+              min="0"
+              max="5"
+              step="0.5"
+              formControlName="rating"
+              [attr.aria-valuetext]="rating() + ' de 5 estrelas'"
+            />
+          </div>
+        </div>
+
+        <label class="check wide">
+          <input type="checkbox" formControlName="newsletter" />
+          Gostaria de receber novidades e promoções por email
+        </label>
+
+        <button type="submit" class="btn wide" [disabled]="status() === 'sending'">
+          {{ status() === 'sending' ? 'Enviando...' : 'Enviar mensagem' }}
+        </button>
+      </form>
+    }
+  </div>
+</section>

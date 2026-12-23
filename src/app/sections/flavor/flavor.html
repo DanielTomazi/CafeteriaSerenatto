@@ -1,0 +1,88 @@
+<section id="sabor" class="section" tabindex="-1" aria-labelledby="sabor-titulo">
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 id="sabor-titulo" class="title">Desenhe o seu café</h2>
+      <p class="lead">
+        Arraste os pontos até o gráfico ficar com a cara do seu paladar. A gente encontra a xícara
+        mais próxima.
+      </p>
+
+      <div class="result">
+        <div class="match" aria-live="polite">
+          @for (item of [best()]; track item.product.id) {
+            <div class="name">
+              <h3>{{ item.product.name }}</h3>
+              <p>{{ item.match.reason }}</p>
+            </div>
+          }
+        </div>
+        <p class="affinity">
+          <strong>{{ best().affinity }}%</strong> de afinidade
+        </p>
+        <button type="button" class="btn" (click)="add(best().product)">
+          Adicionar por {{ best().product.price | currency }}
+        </button>
+      </div>
+
+      <p class="also" id="tambem">Também combinam com você</p>
+      <ul aria-labelledby="tambem">
+        @for (item of alternatives(); track item.product.id) {
+          <li>
+            <button type="button" (click)="morphTo(item.match.profile)">
+              {{ item.product.name }} <span>{{ item.affinity }}%</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <svg
+      #chart
+      viewBox="-20 40 540 390"
+      role="group"
+      aria-label="Gráfico de sabor. Use as setas do teclado para ajustar cada característica."
+      (pointermove)="drag($event)"
+      (pointerup)="dragging.set(null)"
+      (pointercancel)="dragging.set(null)"
+    >
+      @for (ring of rings; track $index) {
+        <polygon class="ring" [attr.points]="ring" />
+      }
+      @for (axis of axes; track axis.name) {
+        <line
+          class="ring"
+          [attr.x1]="center"
+          [attr.y1]="center"
+          [attr.x2]="axis.end.x"
+          [attr.y2]="axis.end.y"
+        />
+        <text
+          [attr.x]="axis.label.x"
+          [attr.y]="axis.label.y"
+          [attr.text-anchor]="axis.anchor"
+          aria-hidden="true"
+        >
+          {{ axis.name }}
+        </text>
+      }
+      <polygon class="shape" [attr.points]="shape()" />
+      @for (handle of handles(); track $index) {
+        <g
+          class="handle"
+          role="slider"
+          tabindex="0"
+          aria-valuemin="0"
+          [class.active]="dragging() === $index"
+          [attr.aria-label]="axes[$index].name"
+          [attr.aria-valuemax]="max"
+          [attr.aria-valuenow]="profile()[$index].toFixed(1)"
+          (pointerdown)="startDrag($event, $index)"
+          (keydown)="onKey($event, $index)"
+        >
+          <circle class="hit" r="30" [attr.cx]="handle.x" [attr.cy]="handle.y" />
+          <circle class="dot" r="10" [attr.cx]="handle.x" [attr.cy]="handle.y" />
+        </g>
+      }
+    </svg>
+  </div>
+</section>

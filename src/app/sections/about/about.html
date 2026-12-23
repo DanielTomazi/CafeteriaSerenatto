@@ -1,0 +1,19 @@
+<section id="sobre" tabindex="-1" aria-label="Sobre o Serenatto">
+  <div class="wrap">
+    <p class="sr-only">{{ words.join(' ') }}</p>
+    <p #text class="statement" aria-hidden="true">
+      @for (word of words; track $index) {
+        <span>{{ word + ' ' }}</span>
+      }
+    </p>
+  </div>
+  <div #frame class="frame">
+    <img
+      src="images/banner-jardim.webp"
+      alt="Mesa junto à janela com prensa francesa, xícaras e um vaso de pimenteira"
+      width="1440"
+      height="560"
+      loading="lazy"
+    />
+  </div>
+</section>

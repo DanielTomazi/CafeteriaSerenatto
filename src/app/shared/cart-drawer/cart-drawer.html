@@ -1,0 +1,54 @@
+<app-drawer heading="Seu pedido" [open]="cart.isOpen()" (closed)="cart.isOpen.set(false)">
+  @if (cart.lines().length) {
+    <ul>
+      @for (line of cart.lines(); track line.product.id) {
+        <li>
+          <div>
+            <h3>{{ line.product.name }}</h3>
+            <p class="price">{{ line.product.price * line.quantity | currency }}</p>
+          </div>
+          <div class="controls">
+            <button
+              type="button"
+              class="icon-btn"
+              [attr.aria-label]="'Diminuir ' + line.product.name"
+              (click)="cart.decrease(line.product.id)"
+            >
+              <app-icon name="dash" />
+            </button>
+            <span aria-live="polite">{{ line.quantity }}</span>
+            <button
+              type="button"
+              class="icon-btn"
+              [attr.aria-label]="'Aumentar ' + line.product.name"
+              (click)="cart.add(line.product.id)"
+            >
+              <app-icon name="plus" />
+            </button>
+            <button
+              type="button"
+              class="icon-btn remove"
+              [attr.aria-label]="'Remover ' + line.product.name"
+              (click)="cart.remove(line.product.id)"
+            >
+              <app-icon name="trash3" />
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+    <p class="total">
+      <span>Total</span> <strong>{{ cart.total() | currency }}</strong>
+    </p>
+    <a class="btn" [href]="cart.checkoutUrl()" target="_blank" rel="noopener">
+      <app-icon name="whatsapp" /> Enviar pedido pelo WhatsApp
+    </a>
+    <button type="button" class="clear" (click)="cart.clear()">Esvaziar pedido</button>
+  } @else {
+    <div class="empty">
+      <img src="images/produtos-cafe-tradicional.webp" alt="" width="260" height="241" />
+      <p>Seu pedido está vazio. Escolha algo no cardápio e ele aparece aqui.</p>
+      <button type="button" class="btn" (click)="cart.isOpen.set(false)">Voltar ao site</button>
+    </div>
+  }
+</app-drawer>

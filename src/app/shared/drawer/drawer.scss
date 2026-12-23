@@ -1,0 +1,69 @@
+dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 480px);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  translate: 100% 0;
+  transition:
+    translate 0.5s var(--ease),
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+
+  &[open] {
+    translate: 0 0;
+
+    @starting-style {
+      translate: 100% 0;
+    }
+  }
+
+  &::backdrop {
+    background: rgb(9 15 12 / 0%);
+    transition:
+      background-color 0.5s,
+      overlay 0.5s allow-discrete,
+      display 0.5s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    background: rgb(9 15 12 / 66%);
+
+    @starting-style {
+      background: rgb(9 15 12 / 0%);
+    }
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem;
+}

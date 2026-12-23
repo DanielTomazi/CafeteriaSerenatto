@@ -1,0 +1,169 @@
+section {
+  outline: 0;
+}
+
+.panels {
+  display: flex;
+  gap: 1rem;
+  height: 540px;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+article {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--leaf-md);
+  color: #f3f4ee;
+  background: var(--leaf-900);
+  transition: flex-grow 0.8s var(--ease);
+
+  &.active {
+    flex-grow: 2.5;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+  }
+
+  &.active img {
+    transform: scale(1.05);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(15 24 19 / 8%) 20%,
+      rgb(15 24 19 / 82%) 62%,
+      rgb(15 24 19 / 94%)
+    );
+  }
+}
+
+.info {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 2rem;
+}
+
+h3 {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  white-space: nowrap;
+}
+
+.more {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  width: min(420px, 78vw);
+  margin-top: 0.9rem;
+}
+
+@media (min-width: 900px) {
+  // Recolhido: só o nome aparece; o texto sobe quando o painel se abre.
+  .info {
+    transform: translateY(calc(100% - 6.4rem));
+    transition: transform 0.7s var(--ease);
+  }
+
+  .more {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .active .info {
+    transform: none;
+  }
+
+  .active .more {
+    opacity: 1;
+    transition-delay: 0.25s;
+  }
+}
+
+@media (max-width: 899px) {
+  .panels {
+    flex-direction: column;
+    height: auto;
+  }
+
+  article {
+    flex: none;
+    min-height: 420px;
+  }
+
+  .info {
+    padding: 1.5rem;
+  }
+
+  .more {
+    width: 100%;
+  }
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: var(--leaf-md);
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s var(--ease),
+      content-visibility 0.45s allow-discrete;
+  }
+
+  &[open]::details-content {
+    height: auto;
+  }
+
+  p {
+    padding-bottom: 1.25rem;
+    color: var(--muted);
+  }
+
+  app-icon {
+    transition: transform 0.4s var(--ease);
+  }
+
+  &[open] app-icon {
+    transform: rotate(180deg);
+  }
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+app-drawer .btn {
+  width: 100%;
+  margin-top: 1.75rem;
+}

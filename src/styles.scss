@@ -1,0 +1,236 @@
+/* Design tokens: verde folha de café, latão do logotipo e porcelana. */
+:root {
+  --leaf-950: #0f1813;
+  --leaf-900: #16241c;
+  --leaf-800: #1f3428;
+  --brass: #c3a36d;
+  --brass-soft: #dcc598;
+  --porcelain: #eef0ea;
+
+  --font-display: 'Marcellus', Georgia, serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-label: 'Barlow Condensed', 'Barlow', sans-serif;
+
+  --text-hero: clamp(2.75rem, 6vw, 5.75rem);
+  --text-title: clamp(2.2rem, 4.6vw, 4rem);
+  --text-sub: clamp(1.35rem, 2vw, 1.75rem);
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(6.25rem, 11vw, 9rem);
+
+  /* Canto em folha: a mesma silhueta das duas folhas do logotipo. */
+  --leaf-sm: 2px 14px 2px 14px;
+  --leaf-md: 4px 32px 4px 32px;
+  --leaf-lg: 6px clamp(48px, 8vw, 112px) 6px clamp(48px, 8vw, 112px);
+
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  --bg: var(--porcelain);
+  --surface: #fafbf8;
+  --surface-2: #e2e6dd;
+  --ink: #16241c;
+  --muted: #526057;
+  --line: rgb(22 36 28 / 16%);
+  --accent: #76592c;
+  --danger: #a3352a;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: var(--leaf-950);
+  --surface: var(--leaf-900);
+  --surface-2: var(--leaf-800);
+  --ink: #ecefe6;
+  --muted: #a7b4aa;
+  --line: rgb(236 239 230 / 15%);
+  --accent: #d2b581;
+  --danger: #f0a196;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Contém elementos que entram deslizando pela lateral. */
+main {
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--leaf-950);
+}
+
+.wrap {
+  width: min(100%, 1360px);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.title {
+  font-size: var(--text-title);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0.7rem 1.7rem;
+  border-radius: var(--leaf-sm);
+  background: var(--brass);
+  color: var(--leaf-950);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-radius 0.45s var(--ease),
+    background-color 0.25s;
+
+  &:hover {
+    background: var(--brass-soft);
+    border-radius: 14px 2px 14px 2px;
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  &--ghost {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 1px currentColor;
+
+    &:hover {
+      background: rgb(195 163 109 / 18%);
+    }
+  }
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: rgb(195 163 109 / 22%);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Troca de tema: o novo tema se abre em círculo a partir do botão. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

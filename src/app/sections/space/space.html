@@ -1,0 +1,48 @@
+<section id="espaco" class="section" tabindex="-1" aria-labelledby="espaco-titulo">
+  <div class="wrap">
+    <h2 id="espaco-titulo" class="title">Portas abertas para todos os públicos</h2>
+
+    <div class="photo" appReveal>
+      <div class="pan" [style.--focus]="focusX()">
+        <img
+          src="images/banner-salao.webp"
+          alt="Vista de cima de uma mesa comunitária de madeira com pessoas, xícaras e flores"
+          width="1431"
+          height="594"
+          loading="lazy"
+        />
+        @for (feature of features; track feature.title) {
+          <button
+            type="button"
+            class="spot"
+            [class.active]="active() === $index"
+            [style.left.%]="feature.x"
+            [style.top.%]="feature.y"
+            [attr.aria-label]="feature.title"
+            [attr.aria-pressed]="active() === $index"
+            (click)="active.set($index)"
+          >
+            <app-icon [name]="feature.icon" />
+          </button>
+        }
+      </div>
+    </div>
+
+    <ul>
+      @for (feature of features; track feature.title) {
+        <li [class.active]="active() === $index" (mouseenter)="active.set($index)">
+          <h3>
+            <button
+              type="button"
+              [attr.aria-pressed]="active() === $index"
+              (click)="active.set($index)"
+            >
+              {{ feature.title }}
+            </button>
+          </h3>
+          <p>{{ feature.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
